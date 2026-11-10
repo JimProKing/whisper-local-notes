@@ -1,0 +1,6 @@
+device cpu
+loaded tiny 0.6s
+loaded base 0.8s
+jfk	tiny	2.33	en	And so my fellow Americans ask not what your country can do for you ask what you can do for your country.
+jfk	base	1.48	en	And so my fellow Americans ask not what your country can do for you, ask what you can do for your country.
+my.mp3	base	6.03	ko	안녕하세요? 3월 12일 주간 회의를 시작하겠습니다. 오늘 안 꺼는 3가지입니다. 모델 배포 1. 버그 수정 다음 스프린트 범위입니다. 대폰은 금요일 오후 4시로 잡았습니다. 휘스터베이스 모델을 기본값으로 두고 타인이는 저사양 기기용 옥션으로 남기겠습니다. 버그는 두 건입니다. 첫번째는 긴 녹음에서 앞부분이 잘리는 문제고 두 번째는 한국어 고유명사 인식률이 낮은 문제입니다. 이번 주에 재현 로그를 공유하겠습니다. 다음 스프린트는 회의록 자동 요약이랑 화자 구분 실험까지 넣추어. 액션 아이템은 김민수가 배포 체크리스트 박서연이 버그특해 정리입니다. 이상입니다.
