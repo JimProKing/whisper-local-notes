@@ -4,13 +4,17 @@
 
 2026-11-07에 노트북을 출력해서 줄마다 이유를 적고, 그 종이를 스캔해 블로그에 올렸다. 코드는 [AI_Models_LocalWhisper.py](AI_Models_LocalWhisper.py)와 [AI_Models_LocalWhisper.ipynb](AI_Models_LocalWhisper.ipynb)다. 노트북에는 실행 결과가 저장되어 있지 않아서, 2026-11-10에 이 PC의 CPU로 다시 돌린 문장과 시간을 따로 적었다.
 
-작성: Youngchan Lee · [일기맨](https://blog.naver.com/caramel2516) · 블로그 글 [Whisper 구현해보기](https://blog.naver.com/caramel2516/224468247245)
+작성: Youngchan Lee · GitHub [JimProKing](https://github.com/JimProKing)
+
+## 블로그
+
+2026-11-07 [Whisper 구현해보기](https://blog.naver.com/caramel2516/224468247245)
+
+네이버 블로그 [일기맨](https://blog.naver.com/caramel2516)
 
 같이 보면 좋은 기록: [AI 기본기](https://github.com/JimProKing/ai-basics-notes) · [MNIST](https://github.com/JimProKing/mnist-keras-notes)
 
 ## 파이프라인
-
-![샘플, 모델, 전사, 비교](figures/01-pipeline.png)
 
 1. `data/audio/jfk.flac`를 둔다. OpenAI Whisper 저장소의 짧은 영어 테스트 음성이고, 이미 있으면 다시 받지 않는다.
 2. `tiny`와 `base`를 올린다. GPU가 있으면 cuda, 없으면 cpu.
@@ -20,8 +24,6 @@
 실습 메모에 적어 둔 대략적인 크기: tiny 약 75MB, base 약 150MB, small 약 500MB, medium 약 1.5GB. 이번 실습에서 실제로 돌린 것은 tiny와 base뿐이다.
 
 ## 줄 옆에 적어 둔 이유
-
-![코드를 읽으며 적은 조건들](figures/02-line-notes.png)
 
 - `mkdir(parents=True, exist_ok=True)` — 폴더가 있어도 에러가 나지 않게
 - 파일이 있으면 다시 받지 않는다
@@ -48,8 +50,6 @@
 ## 한국어 회의
 
 3·4번은 영어 비교다. 5번은 다른 칸이다. 한국어로 녹음된 파일 하나를 base로 전사한다. 고르는 순서는 `meeting_sample.mp3`, `my.wav`, `my.mp3`, `my.m4a`, `my.flac`다.
-
-![있는 파일과 없는 파일](figures/03-meeting-files.png)
 
 이 폴더에는 `meeting_sample.mp3`가 없고 `my.mp3`가 있다. 길이 59.9초라, 노트북에 적어 둔 "약 60초"와 맞다. 코드는 있는 파일 중 첫 번째를 고르므로 이 녹음을 탄다. 정답 대본은 [data/audio/meeting_sample.txt](data/audio/meeting_sample.txt)다.
 
