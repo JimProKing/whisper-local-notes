@@ -1,4 +1,4 @@
-# 로컬 Whisper, tiny와 base
+# 로컬 Whisper, tiny와 base · 예상과 측정이 어긋난 자리까지
 
 음성 파일을 받아서 프리트레인 Whisper로 텍스트를 뽑고, tiny와 base를 비교한 기록이다. fine-tune은 하지 않았다.
 
@@ -6,7 +6,7 @@
 
 작성: Youngchan Lee · GitHub [JimProKing](https://github.com/JimProKing)
 
-## 블로그
+## 블로그에 먼저 쓴 글
 
 2026-11-07 [Whisper 구현해보기](https://blog.naver.com/caramel2516/224468247245)
 
@@ -14,7 +14,7 @@
 
 같이 보면 좋은 기록: [AI 기본기](https://github.com/JimProKing/ai-basics-notes) · [MNIST](https://github.com/JimProKing/mnist-keras-notes)
 
-## 파이프라인
+## 음성 파일이 텍스트가 되기까지
 
 1. `data/audio/jfk.flac`를 둔다. OpenAI Whisper 저장소의 짧은 영어 테스트 음성이고, 이미 있으면 다시 받지 않는다.
 2. `tiny`와 `base`를 올린다. GPU가 있으면 cuda, 없으면 cpu.
@@ -34,7 +34,7 @@
 
 공책의 예상은 "짧은 영어는 둘이 비슷한 경우가 많고, tiny가 보통 더 빠르며, 고유명사·잡음·한국어는 base가 유리한 편"이다. 예상과 이번 측정이 어긋난 곳은 아래에 그대로 두었다.
 
-## 2026-11-10, 이 PC CPU
+## 2026-11-10, 이 PC CPU에서 직접 잰 결과
 
 모델은 이미 받아 둔 상태라 로드는 tiny 0.6초, base 0.8초였다. 처음 받는 시간과는 다르다. `fp16=False`.
 
@@ -47,7 +47,7 @@
 
 이번 11초 클립에서는 base가 tiny보다 빨랐다. 공책에 적어 둔 "tiny가 보통 더 빠르다"는 이번 측정과는 다르다. 문장은 쉼표 하나 차이다. base가 쉼표를 남겼다. 로그 원문은 [results/2026-11-10-cpu.txt](results/2026-11-10-cpu.txt)다.
 
-## 한국어 회의
+## 한국어 회의 녹음에서는 어땠나
 
 3·4번은 영어 비교다. 5번은 다른 칸이다. 한국어로 녹음된 파일 하나를 base로 전사한다. 고르는 순서는 `meeting_sample.mp3`, `my.wav`, `my.mp3`, `my.m4a`, `my.flac`다.
 
@@ -73,7 +73,7 @@ base, 6.03초, 감지 언어 `ko`:
 
 버그가 두 건이라는 내용, 긴 녹음에서 앞이 잘린다는 문장, 한국어 고유명사 인식률, 재현 로그, 회의록 자동 요약, 화자 구분까지는 알아들었다. 고유명사와 짧은 영어 단어에서 무너진다는 공책의 예상이 이 녹음에서 그대로 보인다. 숫자를 더 좋게 만들려고 `language="ko"`로 다시 맞추지는 않았다. 그건 노트에 다음 단계로 적어 둔 일이다.
 
-## 실행
+## 직접 돌려 보기
 
 FFmpeg가 PATH에 있어야 한다. Windows에서는 `winget install Gyan.FFmpeg`로 설치했다.
 
